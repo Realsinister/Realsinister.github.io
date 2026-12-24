@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Gupta | AI Workflow & Operations Systems Hub (v0.5.0)</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      background: rgba(8, 12, 20, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-left: 8px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      margin-left: 20px;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 56px 0 36px; border-bottom: 1px solid var(--border); }
+    .hero h1 { font-size: 34px; line-height: 1.22; margin: 0 0 14px; max-width: 840px; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 780px; margin: 0 0 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 40px 0 18px;
+    }
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+    }
+    .repo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .repo-card h3 { margin: 0 0 6px; font-size: 17px; }
+    .repo-sub { color: var(--accent); font-size: 12.5px; font-weight: 600; margin-bottom: 10px; }
+    .repo-desc { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
+    .metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .metric-tag {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #080c14;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .card-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .card-links a {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+    .card-links a:hover { border-color: var(--accent); }
+    .workbench {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #080c14;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { color: var(--text); border-color: var(--accent); background: #162238; }
+    pre {
+      background: #06090f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 12.5px;
+      overflow-x: auto;
+      color: #cbd5e1;
+      margin: 12px 0 0;
+    }
+    footer {
+      margin-top: 56px;
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">Yash Gupta <span class="pill">Ecosystem v0.5.0</span></div>
+      <div class="nav-links">
+        <a href="https://github.com/Realsinister" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://realsinister.github.io/epc-solar-landing-page/sandbox.html" target="_blank" rel="noopener">Solar/BESS Sandbox</a>
+        <a href="gridguard.html">GridGuard LLMOps Sandbox</a>
+        <a href="https://www.linkedin.com/in/yashjgupta/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <h1>Deterministic-First AI Operations, B2B Workflow Pipelines &amp; Vectorized Decision Engines.</h1>
+      <p>
+        AI Workflow &amp; Operations Engineer + M.Eng. Energy Systems (Germany &middot; EU &amp; Remote).
+        I architect Python, FastAPI, MCP, and NumPy/PyArrow systems that pair LLM extraction and orchestration with hard accounting, SQL, and physical-law guardrails.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://realsinister.github.io/epc-solar-landing-page/sandbox.html">Launch EPC Solar &amp; BESS Sandbox (v0.5.0)</a>
+        <a class="btn" href="gridguard.html">Launch GridGuard LLMOps Sandbox (v0.5.0)</a>
+        <a class="btn" href="https://github.com/Realsinister" target="_blank" rel="noopener">Inspect All 5 GitHub Repositories</a>
+      </div>
+    </section>
+
+    <div class="section-title">Unified v0.5.0 Open-Source Production Engines</div>
+    <div class="repo-grid">
+      <div class="repo-card">
+        <div>
+          <h3>1. epc-solar-engine</h3>
+          <div class="repo-sub">Techno-Economic MCDA, 8,760h Physics &amp; BESS Platform</div>
+          <div class="repo-desc">
+            Full-stack FastAPI + PyArrow + React 19 platform evaluating 3,894+ utility modules across 8,760 chronological hours with Duck-Curve BESS arbitrage, K-Means regimes, and Positive-NPV bankability sieving.
+          </div>
+          <div class="metrics">
+            <span class="metric-tag">34.1M cells in 461.8 ms</span>
+            <span class="metric-tag">&lt;8.9 MB L3-cache tile</span>
+            <span class="metric-tag">ISO 14040 + CBAM</span>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Realsinister/epc-solar-engine" target="_blank" rel="noopener">GitHub Repo</a>
+          <a href="https://realsinister.github.io/epc-solar-landing-page/sandbox.html">Live Web Sandbox</a>
+          <a href="https://realsinister.github.io/epc-solar-landing-page/">Product Site</a>
+        </div>
+      </div>
+
+      <div class="repo-card">
+        <div>
+          <h3>2. ops-doc2schema-engine</h3>
+          <div class="repo-sub">B2B Document-to-SQL Guardrails &amp; Eval Suite</div>
+          <div class="repo-desc">
+            Extracts messy B2B supplier invoices and industrial datasheets into SQL-ready Pydantic v2 records with page/quote provenance, STC physics &amp; VAT double-entry checks, and a bounded self-correction loop.
+          </div>
+          <div class="metrics">
+            <span class="metric-tag">0/24 silent SQL corruptions</span>
+            <span class="metric-tag">100% recoverable yield</span>
+            <span class="metric-tag">Mistral EU ready</span>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Realsinister/ops-doc2schema-engine" target="_blank" rel="noopener">GitHub Repo</a>
+          <a href="#workbench" onclick="showTab('doc2schema')">Inspect Guardrail Trace</a>
+        </div>
+      </div>
+
+      <div class="repo-card">
+        <div>
+          <h3>3. ops-workflow-mcp-engine</h3>
+          <div class="repo-sub">B2B RFQ Triage MCP Server, HITL Gate &amp; n8n Export</div>
+          <div class="repo-desc">
+            JSON-RPC 2.0 Model Context Protocol server triaging distributor RFQs against a read-only SQLite SKU sandbox, enforcing margin floors, EUR 5k deal-desk HITL pauses, SHA-256 audit logs, and n8n workflow JSON.
+          </div>
+          <div class="metrics">
+            <span class="metric-tag">MCP 2024-11-05</span>
+            <span class="metric-tag">SELECT-only SQL guard</span>
+            <span class="metric-tag">n8n JSON included</span>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Realsinister/ops-workflow-mcp-engine" target="_blank" rel="noopener">GitHub Repo</a>
+          <a href="#workbench" onclick="showTab('mcp')">Inspect HITL Trace</a>
+        </div>
+      </div>
+
+      <div class="repo-card">
+        <div>
+          <h3>4. ops-gridguard-engine</h3>
+          <div class="repo-sub">Agent Safety Proxy, Semantic Cache &amp; Failover Router</div>
+          <div class="repo-desc">
+            Decouples operational LLM prompts from SCADA/market actuation via 5 deterministic thermal/spread invariants, paired with a sub-ms NumPy L2 semantic cache and automatic Mistral EU failover.
+          </div>
+          <div class="metrics">
+            <span class="metric-tag">94.3% LLM cost cut</span>
+            <span class="metric-tag">91.7% cache hit rate</span>
+            <span class="metric-tag">0 unsafe dispatches</span>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Realsinister/ops-gridguard-engine" target="_blank" rel="noopener">GitHub Repo</a>
+          <a href="gridguard.html">Live Interactive Sandbox</a>
+        </div>
+      </div>
+
+      <div class="repo-card">
+        <div>
+          <h3>5. ops-signal-engine</h3>
+          <div class="repo-sub">EU B2B Market, Funding &amp; DoH-MX Signal Pipeline</div>
+          <div class="repo-desc">
+            Concurrent 8-feed European venture/expansion ingestion scored via a 0.64 ms local NumPy unigram+bigram TF-IDF/rubric matcher, DACH /impressum parser, and Cloudflare 1.1.1.1 DoH MX verification.
+          </div>
+          <div class="metrics">
+            <span class="metric-tag">0.64 ms Hybrid RAG</span>
+            <span class="metric-tag">EUR 0.00 API cost</span>
+            <span class="metric-tag">8/8 PyTest passing</span>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Realsinister/ops-signal-engine" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" id="workbench">Interactive Guardrail &amp; MCP Trace Inspector</div>
+    <section class="workbench">
+      <div class="tabs">
+        <button class="tab-btn active" id="btn-doc2schema" onclick="showTab('doc2schema')">ops-doc2schema-engine: Unit &amp; Sign Self-Healing Trace</button>
+        <button class="tab-btn" id="btn-mcp" onclick="showTab('mcp')">ops-workflow-mcp-engine: EUR 46.7k RFQ HITL Circuit Breaker</button>
+      </div>
+      <div id="desc-box" style="font-size:13.5px; color:var(--muted);"></div>
+      <pre id="trace-box"></pre>
+    </section>
+
+    <footer>
+      <strong>Collaboration &amp; Roles:</strong> Currently open to full-time <strong>AI Workflow, AI Operations, and Forward Deployed Solutions Engineering</strong> roles across DACH &amp; EU Remote, plus 1 focused 2-week B2B workflow automation sprint per month.<br />
+      Direct contact: <a href="mailto:yashg00753@gmail.com" style="color:var(--accent);">yashg00753@gmail.com</a> &middot;
+      <a href="https://www.linkedin.com/in/yashjgupta/" target="_blank" rel="noopener" style="color:var(--accent);">linkedin.com/in/yashjgupta</a> &middot;
+      <a href="https://github.com/Realsinister" target="_blank" rel="noopener" style="color:var(--accent);">github.com/Realsinister</a>
+    </footer>
+  </div>
+
+  <script>
+    const TRACES = {
+      doc2schema: {
+        desc: "Input PDF text reported '0.615 kWp', '0.29 %/C' (OCR dropped minus sign), and '0.420 tCO2e/kWp'. Attempt 1 caught 4 physical-law violations; Attempt 2 self-healed to clean SQL with verbatim page provenance.",
+        payload: {
+          doc_id: "DS-TRAP-01",
+          domain: "datasheet",
+          status: "VERIFIED_SQL_READY",
+          attempts: 2,
+          violations_caught_on_pass_1: [
+            "PHY_UNIT_SCALE_KWP_TRAP (0.615 < 20 Wp -> x1000 Wp)",
+            "PHY_STC_IRRADIANCE_LAW (0.615 Wp != 2.70 m2 * 1000 W/m2 * 22.78%)",
+            "PHY_TEMP_COEFF_SIGN (+0.29 %/C outside [-0.65, -0.15] %/C)",
+            "PHY_EPD_GWP_UNIT_TRAP (0.420 tCO2e/kWp -> 420.0 kgCO2e/kWp)"
+          ],
+          verified_sql_record: {
+            manufacturer: "Astronergy Utility",
+            model_name: "ASTRO-N7-615",
+            rated_power_wp: 615.0,
+            efficiency_pct: 22.78,
+            area_m2: 2.7,
+            temp_coeff_pmax_pct_per_c: -0.29,
+            gwp_kgco2e_per_kwp: 420.0,
+            provenance: { rated_power_wp: { page: 2, quote: "Rated Power: 0.615 kWp", confidence: 0.96 } }
+          }
+        }
+      },
+      mcp: {
+        desc: "Incoming distributor RFQ requested 500x 615W modules at aggressive EUR 82/unit + 300x aluminum rail kits. MCP server froze quote at PENDING_HITL_APPROVAL with SHA-256 audit digest and Slack Deal-Desk card.",
+        payload: {
+          jsonrpc: "2.0",
+          tool: "triage_b2b_rfq",
+          quote_id: "Q-1AE6745F",
+          customer_name: "AlpenGrid EPC AG",
+          status: "PENDING_HITL_APPROVAL",
+          total_eur: 46700.0,
+          blended_margin_pct: 11.67,
+          hitl_reasons: [
+            "MARGIN_FLOOR_BREACH:SKU-MOD-615N (10.0% < 14.0% floor)",
+            "EU_CBAM_CERT_MISSING:SKU-BOS-RAIL",
+            "ORDER_VALUE_ABOVE_GATE:EUR 46,700.00 > EUR 5,000.00 ceiling"
+          ],
+          audit_sha256: "9f4c2e1b8a7d06f3e5c1a8d4b2f7091c6e3d8a124f5b7c90e1d2a3b4c5d6e7f8"
+        }
+      }
+    };
+
+    function showTab(key) {
+      document.getElementById('btn-doc2schema').classList.toggle('active', key === 'doc2schema');
+      document.getElementById('btn-mcp').classList.toggle('active', key === 'mcp');
+      document.getElementById('desc-box').textContent = TRACES[key].desc;
+      document.getElementById('trace-box').textContent = JSON.stringify(TRACES[key].payload, null, 2);
+    }
+    showTab('doc2schema');
+  </script>
+</body>
+</html>
